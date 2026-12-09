@@ -1,7 +1,9 @@
 # SPDX-FileCopyrightText: 2026 David Rabkin
 # SPDX-License-Identifier: 0BSD
 #
-# Lints the TOML files at the repository root.
+# Lints the TOML files at the repository root. The action installs the
+# tombi release that matches its own tag, so a Dependabot bump of the
+# action also bumps tombi.
 ---
 name: tombi
 'on':
@@ -32,7 +34,6 @@ jobs:
       - uses: tombi-toml/setup-tombi@v1.11.3
         with:
           enable-cache: false
-          version: 1.11.3
       - run: |
           tombi lint \
             --error-on-warnings \
