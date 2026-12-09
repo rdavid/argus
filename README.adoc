@@ -54,7 +54,7 @@ Argus is a Docker Compose setup that runs three
 
 |{url-openvpn-as}[`openvpn-as`]
 |OpenVPN Access Server for remote access.
-|943, 9443, 1194/udp
+|943, 9443, 1194 (UDP)
 
 |{url-swag}[`swag`]
 |Nginx reverse proxy with Let's Encrypt certificates.
@@ -65,7 +65,7 @@ The server needs the following.
 
 * Docker with the Compose plugin.
 * A domain that resolves to the server.
-* The ports above open on the firewall.
+* The ports in the preceding table open on the firewall.
 
 == Install
 
@@ -103,7 +103,7 @@ Start the containers.
 sudo docker compose up --detach
 ----
 
-To update, pull the latest images and recreate the changed containers.
+To update, pull the latest images and replace the changed containers.
 
 [,sh]
 ----
