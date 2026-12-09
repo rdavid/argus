@@ -56,14 +56,14 @@ jobs:
   deploy:
     if: github.event_name != 'pull_request'
     needs: build
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
     permissions:
-      pages: write
       id-token: write
+      pages: write
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
-    runs-on: ubuntu-24.04
-    timeout-minutes: 15
     steps:
       - id: deployment
         uses: actions/deploy-pages@v5.0.1
