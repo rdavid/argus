@@ -1,5 +1,8 @@
 # SPDX-FileCopyrightText: 2025-2026 David Rabkin
 # SPDX-License-Identifier: 0BSD
+#
+# Lints the workflow files with actionlint. The binary is cached per
+# version, so a cache hit skips the download.
 ---
 name: actionlint
 'on':

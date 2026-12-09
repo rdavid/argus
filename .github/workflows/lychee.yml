@@ -1,15 +1,18 @@
 # SPDX-FileCopyrightText: 2026 David Rabkin
 # SPDX-License-Identifier: 0BSD
+#
+# Checks the links in the README and the pages site. The weekly schedule
+# catches links that break without a change to the repository.
 ---
 name: lychee
 'on':
-  push:
-    branches: [master]
+  pull_request:
     paths: &paths
       - .github/pages/**
       - .github/workflows/lychee.yml
       - README.adoc
-  pull_request:
+  push:
+    branches: [master]
     paths: *paths
   schedule:
     - cron: '0 6 * * 1'
@@ -18,7 +21,10 @@ permissions:
   contents: read
 concurrency:
   group: ${{ github.workflow }}-${{ github.ref }}
-  cancel-in-progress: ${{ github.ref != 'refs/heads/master' }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+defaults:
+  run:
+    shell: sh
 jobs:
   lychee:
     runs-on: ubuntu-24.04

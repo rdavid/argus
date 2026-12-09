@@ -1,5 +1,8 @@
 # SPDX-FileCopyrightText: 2026 David Rabkin
 # SPDX-License-Identifier: 0BSD
+#
+# Validates docker-compose.yml. The empty cred.env stands in for the
+# untracked credentials file that the services read at runtime.
 ---
 name: compose
 'on':
