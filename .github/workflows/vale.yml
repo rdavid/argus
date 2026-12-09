@@ -1,0 +1,47 @@
+# SPDX-FileCopyrightText: 2026 David Rabkin
+# SPDX-License-Identifier: 0BSD
+#
+# Lints the AsciiDoc prose with Vale against the styles in .vale.ini. The
+# action converts AsciiDoc through asciidoctor, so the job installs it first.
+# The checks:write and pull-requests:write permissions let the action report
+# its findings as a check run.
+---
+name: vale
+'on':
+  pull_request:
+    paths: &paths
+      - '**.adoc'
+      - .github/styles/**
+      - .github/workflows/vale.yml
+      - .vale.ini
+  push:
+    branches: [master]
+    paths: *paths
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+defaults:
+  run:
+    shell: sh
+jobs:
+  vale:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    permissions:
+      checks: write
+      contents: read
+      pull-requests: write
+    steps:
+      - uses: actions/checkout@v7.0.1
+        with:
+          persist-credentials: false
+      - run: |
+          sudo apt-get update
+          sudo apt-get install --no-install-recommends --yes asciidoctor
+      - uses: vale-cli/vale-action@v3.0.0
+        with:
+          fail_on_error: true
+          reporter: github-check

@@ -4,7 +4,9 @@ version = 1
 [[annotations]]
 path = [
 	".DS_Store",
+	".github/styles/**",
 	".gitignore",
+	".vale.ini",
 	"README.adoc",
 ]
 precedence = "override"
