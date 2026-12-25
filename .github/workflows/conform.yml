@@ -5,6 +5,8 @@
 # the last commit of a push. Fetches the full history, since conform compares
 # with the base branch. Checks out the pull request head, since GitHub's merge
 # commit fails the policy. Pins an alpha, since conform has no stable release.
+# Skips a push of a Dependabot commit, since its pull request passed already
+# and the squash merge suffix pushes the header past the length limit.
 ---
 name: conform
 'on':
@@ -22,6 +24,9 @@ defaults:
     shell: sh
 jobs:
   conform:
+    if: >-
+      github.event_name != 'push' ||
+      github.event.head_commit.author.name != 'dependabot[bot]'
     runs-on: ubuntu-24.04
     timeout-minutes: 15
     steps:
